@@ -1,0 +1,89 @@
+/* ===== Page mode: every nav item is its own page with its own look + transition ===== */
+body.paged{overflow:hidden}
+body.paged > footer{display:none}
+body.paged .back-to-top{display:none}
+body.paged section.page{position:fixed;inset:0;z-index:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;visibility:hidden;pointer-events:none;display:flex;flex-direction:column;padding-top:96px}
+body.paged section.page.pg-active{visibility:visible;pointer-events:auto}
+body.paged section.page.pg-top{z-index:2}
+body.paged section.page > footer{margin-top:auto;width:100%;flex-shrink:0;background:rgba(0,0,0,.35)}
+body.paged section.page.info,body.paged section.page.skills,body.paged section.page.portfolio,body.paged section.page.testimonials,body.paged section.page.contact{padding-bottom:0}
+body.paged section.page .section-title{align-self:center}
+body.paged section.page.info,body.paged section.page.skills,body.paged section.page.portfolio,body.paged section.page.testimonials,body.paged section.page.contact{padding-top:96px}
+
+/* ---- Look per page ---- */
+body.paged #home{padding-top:0;background:radial-gradient(circle at center,#1a1a2e 0%,#0a0a0a 70%);--accent-color:#00f3ff}
+body.paged #home.hero{height:auto}
+
+body.paged #info{--accent-color:#ff4d8d;background:linear-gradient(135deg,#240d1b 0%,#0a0a0a 60%)}
+body.paged #info .section-title{color:var(--accent-color)}
+body.paged #info .avatar-placeholder{box-shadow:0 0 50px rgba(255,77,141,.25);border-color:var(--accent-color)}
+
+body.paged #skills{--accent-color:#7cff6b;background:repeating-linear-gradient(0deg,rgba(124,255,107,.06) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(124,255,107,.06) 0 1px,transparent 1px 44px),#0a100a}
+body.paged #skills .section-title{text-transform:uppercase;letter-spacing:.22em;font-size:clamp(1.6rem,4vw,2.4rem)}
+body.paged #skills .skill-bar{border-radius:2px;height:10px}
+body.paged #skills .skill-progress{border-radius:2px;background:var(--accent-color)}
+
+body.paged #work{--accent-color:#ffb02e;background:radial-gradient(ellipse at top,#2e1f07 0%,#0a0a0a 70%)}
+body.paged #work .section-title{text-shadow:6px 6px 0 rgba(255,176,46,.25)}
+body.paged #work .project-card{border:1px solid rgba(255,176,46,.18)}
+body.paged #work .project-card:hover{box-shadow:0 10px 30px rgba(255,176,46,.18)}
+
+body.paged #testimonials{--accent-color:#a78bfa;background:radial-gradient(circle at 80% 15%,#251a47 0%,#0a0a0a 65%)}
+body.paged #testimonials .section-title{font-style:italic;font-weight:300;letter-spacing:1px}
+body.paged #testimonials .testimonial-card:hover{box-shadow:0 10px 30px rgba(167,139,250,.15)}
+
+body.paged #contact{--accent-color:#ff6a3d;background:radial-gradient(rgba(255,106,61,.12) 1px,transparent 1.5px) 0 0/26px 26px,linear-gradient(200deg,#2e130b 0%,#0a0a0a 60%)}
+body.paged #contact .section-title{text-transform:uppercase;letter-spacing:.12em}
+body.paged #contact .contact-item i{border-color:rgba(255,106,61,.35)}
+body.paged #contact .contact-form{background:rgba(21,21,21,.8)}
+
+/* ---- A different transition per page ---- */
+@keyframes pgZoom{from{opacity:0;transform:scale(1.18);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes pgSlide{from{transform:translateX(100%)}to{transform:none}}
+@keyframes pgCircle{from{clip-path:circle(0% at var(--cx,50%) var(--cy,50%))}to{clip-path:circle(150% at var(--cx,50%) var(--cy,50%))}}
+@keyframes pgWipe{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes pgFlip{from{opacity:0;transform:perspective(1400px) rotateY(-80deg)}to{opacity:1;transform:perspective(1400px) rotateY(0)}}
+@keyframes pgRise{from{opacity:0;transform:translateY(60%) rotate(5deg) scale(.9)}to{opacity:1;transform:none}}
+body.paged .pg-in-zoom{animation:pgZoom .85s cubic-bezier(.2,.7,.2,1) both}
+body.paged .pg-in-slide{animation:pgSlide .75s cubic-bezier(.77,0,.18,1) both}
+body.paged .pg-in-circle{animation:pgCircle 1s cubic-bezier(.65,0,.35,1) both}
+body.paged .pg-in-wipe{animation:pgWipe .85s cubic-bezier(.77,0,.18,1) both}
+body.paged .pg-in-flip{animation:pgFlip 1s cubic-bezier(.2,.7,.2,1) both;transform-origin:left center}
+body.paged .pg-in-rise{animation:pgRise .9s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){body.paged section.page{animation:none!important}}
+@media (max-width:768px){
+ body.paged section.page.info,body.paged section.page.skills,body.paged section.page.portfolio,body.paged section.page.testimonials,body.paged section.page.contact{padding-top:84px}
+}
+
+/* ---- layout fixes inside pages ---- */
+body.paged section.page .section-title{left:auto;transform:none;align-self:center;position:relative;text-align:center}
+body.paged section.page .section-title::after{left:50%;transform:translateX(-50%)}
+body.paged section.page .skills-grid,body.paged section.page .grid,body.paged section.page .about-content,body.paged section.page .contact-wrapper,body.paged section.page .testimonials-container{width:100%}
+body.paged section.page .filters,body.paged section.page .contact-subtitle{width:100%}
+body.paged section.page > footer{align-self:stretch;margin-left:-50px;margin-right:-50px;width:calc(100% + 100px);padding:36px 50px 16px;margin-top:auto}
+body.paged section.page > footer .footer-logo .logo-img{height:84px}
+body.paged section.page{padding-bottom:0}
+body.paged section.page > :not(footer):last-of-type{margin-bottom:60px}
+@media (max-width:768px){body.paged section.page > footer{margin-left:-20px;margin-right:-20px;width:calc(100% + 40px)}}
+
+/* ===== Home + Info on one page ===== */
+body.paged #intro{padding-top:0;display:block;background:#0a0a0a}
+body.paged #home{min-height:100vh;height:auto;display:flex;padding-top:0;background:radial-gradient(circle at center,rgba(26,26,46,.62) 0%,rgba(10,10,10,.5) 70%)}
+body.paged #home .hero-content{will-change:transform,opacity}
+body.paged #info{min-height:100vh;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,rgba(40,14,30,.68) 0%,rgba(10,10,10,.5) 60%)}
+body.paged #info .section-title{display:block;text-align:center}
+body.paged #info .about-content{width:100%}
+body.paged #intro > footer{margin:0;width:100%;padding:36px 50px 16px}
+body.paged #info .rv{opacity:0;transform:translateY(80px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+body.paged #info .rv.in-view{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){body.paged #info .rv{opacity:1;transform:none;transition:none}}
+
+/* ===== Childhood photo as the background of every page except Work ===== */
+body.paged section.page::before{content:"";position:fixed;inset:-14px;z-index:-1;background:var(--bg-photo,url("bg-2003.jpg")) center/cover no-repeat;filter:grayscale(.75) contrast(1.05) blur(3px);mix-blend-mode:screen;opacity:var(--bg-op,.3);pointer-events:none}
+.origin{display:block;margin-top:30px;gap:0;color:#999;font-size:.95rem;max-width:none}
+.origin b{color:var(--accent-color);font-weight:500}
+
+/* bilingual + new skills layout */
+html[dir="rtl"] body.paged .pg-in-flip{transform-origin:right center}
+body.paged section.page .sub-title{align-self:center}
+body.paged section.page .tools-grid{width:100%}

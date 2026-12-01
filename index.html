@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Omar Silva | Graphic Designer & Visual Artist</title>
+    <meta name="description" content="Omar Silva - Senior Graphic Designer. Branding, social media, print, packaging and video.">
+    <meta name="author" content="Omar Silva">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Omar Silva | Graphic Designer & Visual Artist">
+    <meta property="og:description" content="Branding, social media, packaging and video portfolio">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="logo-mark.png">
+    <link rel="apple-touch-icon" href="logo-mark.png">
+    <script>
+        // play the photo intro once per session (set before first paint so the hero waits for it)
+        try { if (!sessionStorage.getItem('introSeen') && localStorage.getItem('introEnabled') !== '0') document.documentElement.classList.add('intro-playing'); } catch (e) {}
+        setTimeout(function () { document.documentElement.classList.remove('intro-playing'); }, 7000);
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="#home" class="logo" id="siteLogo"><img src="logo-mark.png" alt="Omar Silva logo" class="logo-img"></a>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" data-i18n="nav_home">Home</a></li>
+            <li><a href="#info" data-i18n="nav_info">About</a></li>
+            <li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
+            <li><a href="#work" data-i18n="nav_work">Work</a></li>
+            <li><a href="#testimonials" data-i18n="nav_testimonials">Testimonials</a></li>
+            <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+            <li><button type="button" id="langToggle" class="lang-btn" aria-label="Language"></button></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 data-bind="heroTitle">Omar Silva</h1>
+            <p class="subtitle" data-bind="heroSubtitle">Graphic Designer & Visual Artist</p>
+            <div class="hero-socials" id="heroSocials"></div>
+            <a href="#work" class="cta-btn" data-bind="heroBtn">Explore My Universe</a>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="info" class="info">
+        <h2 class="section-title" data-bind="aboutTitle">About Me</h2>
+        <div class="about-content">
+            <div class="about-avatar">
+                <div class="avatar-placeholder" id="avatarIcon">
+                    <img src="omar-casual.jpg" alt="Omar Silva" class="profile-photo" id="profilePhoto">
+                </div>
+            </div>
+            <div class="about-text">
+                <p id="siteBio" class="bio-text" data-bind="siteBio">Loading...</p>
+                <a href="#" class="cta-btn cta-btn-sm" id="cvBtn"><i class="fas fa-download"></i> <span data-i18n="cv_btn">Download CV</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="skills">
+        <h2 class="section-title" data-bind="skillsTitle">Skills & Expertise</h2>
+        <h3 class="sub-title" data-bind="toolsTitle">Software</h3>
+        <div class="tools-grid" id="toolsGrid"></div>
+        <h3 class="sub-title" data-bind="designSkillsTitle">Design Skills</h3>
+        <div class="skills-grid" id="skillsGrid"></div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="work" class="portfolio">
+        <h2 class="section-title" data-bind="portfolioTitle">Selected Works</h2>
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all" data-i18n="filter_all">All Works</button>
+            <button class="filter-btn" data-filter="branding" data-i18n="filter_branding">Brand Identity</button>
+            <button class="filter-btn" data-filter="social" data-i18n="filter_social">Social Media</button>
+            <button class="filter-btn" data-filter="packaging" data-i18n="filter_packaging">Packaging</button>
+            <button class="filter-btn" data-filter="video" data-i18n="filter_video">Video & Motion</button>
+            <button class="filter-btn" data-filter="carousel" data-i18n="filter_carousel">Carousel</button>
+            <button class="filter-btn" data-filter="earlier" data-i18n="filter_earlier">Earlier Work</button>
+        </div>
+        <div class="grid" id="portfolioGrid"></div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="testimonials">
+        <h2 class="section-title" data-bind="testimonialsTitle">What Clients Say</h2>
+        <div class="testimonials-container" id="testimonialsContainer"></div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <h2 class="section-title" data-bind="contactTitle">Let's Create</h2>
+        <p class="contact-subtitle" data-bind="contactSubtitle">Ready to build something extraordinary?</p>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <div class="contact-item"><i class="fas fa-envelope"></i><div><h4 data-i18n="label_email">Email</h4><a href="#" id="siteEmail" dir="ltr"></a></div></div>
+                <div class="contact-item"><i class="fas fa-phone-alt"></i><div><h4 data-i18n="label_phone">Phone</h4><a href="#" id="sitePhone" dir="ltr"></a></div></div>
+                <div class="contact-item"><i class="fas fa-map-marker-alt"></i><div><h4 data-i18n="label_location">Location</h4><p data-bind="siteLocation"></p></div></div>
+                <div class="contact-socials" id="contactSocials"></div>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="form-row">
+                    <input type="text" id="cfName" data-i18n-ph="ph_name" placeholder="Your Name" required>
+                    <input type="email" id="cfEmail" data-i18n-ph="ph_email" placeholder="Your Email" required>
+                </div>
+                <input type="text" id="cfSubject" data-i18n-ph="ph_subject" placeholder="Subject" required>
+                <textarea rows="5" id="cfMessage" data-i18n-ph="ph_message" placeholder="Tell me about your project..." required></textarea>
+                <button type="submit" class="cta-btn"><span data-i18n="btn_send">Send Message</span> <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo"><img src="logo.png" alt="Omar Silva logo" class="logo-img"></div>
+            <p class="footer-tagline" data-bind="footerTagline">Designing visions, creating impact.</p>
+            <div class="footer-links">
+                <a href="#home" data-i18n="f_home">Home</a>
+                <a href="#info" data-i18n="f_about">About</a>
+                <a href="#work" data-i18n="f_work">Work</a>
+                <a href="#contact" data-i18n="f_contact">Contact</a>
+            </div>
+            <div class="footer-bottom"><p data-bind="footerCopyright"></p></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" data-i18n-aria="back_top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+    <!-- Modal -->
+    <div id="projectModal" class="modal">
+        <span class="close-modal">&times;</span>
+        <div class="modal-content">
+            <div class="modal-media">
+                <img id="modalImage" src="" alt="Project View">
+                <video id="modalVideo" controls playsinline preload="none"></video>
+                <iframe id="modalFrame" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="display:none"></iframe>
+                <span class="m-count" id="mCount"></span>
+                <button type="button" class="m-nav prev" id="mPrev" aria-label="Previous">&#8249;</button>
+                <button type="button" class="m-nav next" id="mNext" aria-label="Next">&#8250;</button>
+            </div>
+            <div class="gallery-strip" id="modalGallery"></div>
+            <div class="modal-info">
+                <span class="tag-old" id="modalTag"></span>
+                <h3 id="modalTitle"></h3>
+                <p id="modalDesc"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="published.js"></script>
+    <script src="content.js"></script>
+    <script src="script.js"></script>
+    <script src="intro.js"></script>
+    <script src="pages.js"></script>
+</body>
+</html>

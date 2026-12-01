@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Silva | Admin Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: radial-gradient(circle at center,#1a1a2e 0%,#0a0a0a 70%); color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .login-box { background: #111; padding: 40px; border-radius: 15px; border: 1px solid #333; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 10px 30px rgba(0,243,255,0.05); }
+        .login-box h2 { color: #00f3ff; margin-bottom: 30px; }
+        .input-group { margin-bottom: 20px; text-align: left; }
+        .input-group label { display: block; margin-bottom: 8px; color: #aaa; font-size: 0.9rem; }
+        .input-group input { width: 100%; padding: 12px; background: #1a1a1a; border: 1px solid #333; color: #fff; border-radius: 8px; outline: none; }
+        .input-group input:focus { border-color: #00f3ff; }
+        .login-btn { width: 100%; padding: 15px; background: #00f3ff; color: #0a0a0a; border: none; font-weight: 800; border-radius: 30px; cursor: pointer; transition: 0.3s; font-size: 1rem; }
+        .login-btn:hover { box-shadow: 0 0 15px #00f3ff; }
+        .error-msg { color: #ff4d4d; margin-top: 15px; font-size: 0.9rem; display: none; }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <img src="logo-mark.png" alt="Omar Silva" style="height:64px;margin-bottom:14px">
+        <h2>Admin Access</h2>
+        <form id="loginForm">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="username" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" required>
+            </div>
+            <button type="submit" class="login-btn">Login</button>
+            <p class="error-msg" id="errorMsg">Invalid Credentials!</p>
+        </form>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            var msg = document.getElementById('errorMsg');
+            var r;
+            try { r = await AUTH.login(document.getElementById('username').value, document.getElementById('password').value); }
+            catch (err) { r = 'err'; }
+            if (r === 'ok') { window.location.href = 'admin.html'; return; }
+            msg.textContent = r === 'locked' ? 'Too many attempts. Try again in ' + AUTH.lockedFor() + 's.' : (r === 'err' ? 'Open the site over https or a local server to log in.' : 'Invalid Credentials!');
+            msg.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
