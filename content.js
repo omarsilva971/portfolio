@@ -6,10 +6,10 @@ var C = (function () {
   "footerTagline": "Designing visions, creating impact.",
   "footerCopyright": "© 2026 Omar Ahmed Silva. All rights reserved.",
   "heroTitle": "Omar Ahmed Silva",
-  "heroSubtitle": "Graphic Designer & Visual Artist",
+  "heroSubtitle": "Senior Graphic Designer | Branding | Visual Identity | Print & Digital Design",
   "heroBtn": "Explore My Universe",
   "aboutTitle": "About Me",
-  "siteBio": "Senior Graphic Designer with 9+ years of experience in branding, social media campaigns, print production, packaging and video. I turn ideas into visual experiences that stay consistent, creative and valuable for the business.",
+  "siteBio": "Senior Graphic Designer with 8+ years of experience delivering branding systems, social media campaigns, print production, packaging, and motion graphics. Skilled in Adobe Creative Suite, photo retouching, and short-form video editing, with a track record of keeping visual identity consistent across digital and print channels. Experienced working with clients and brands in real estate, beauty and healthcare, education, and film and TV production.",
   "skillsTitle": "Skills & Expertise",
   "toolsTitle": "Software",
   "designSkillsTitle": "Design Skills",
@@ -20,7 +20,7 @@ var C = (function () {
   "siteLocation": "Giza, Egypt",
   "siteEmail": "omarahmedhassan971@gmail.com",
   "sitePhone": "+20 112 154 7436",
-  "cvLink": "#",
+  "cvLink": "Omar-Ahmed-Silva-CV.pdf",
   "introEnabled": "1",
   "bgIntensity": "30"
  },
@@ -29,10 +29,10 @@ var C = (function () {
   "footerTagline": "نصمّم الرؤى ونصنع الأثر.",
   "footerCopyright": "© 2026 عمر أحمد سيلفا. جميع الحقوق محفوظة.",
   "heroTitle": "عمر أحمد سيلفا",
-  "heroSubtitle": "مصمم جرافيك وفنان بصري",
+  "heroSubtitle": "مصمم جرافيك أول | بناء العلامات التجارية | الهوية البصرية | التصميم المطبوع والرقمي",
   "heroBtn": "استكشف عالمي",
   "aboutTitle": "من أنا",
-  "siteBio": "مصمم جرافيك سينيور بخبرة تزيد عن 9 سنوات في الهوية البصرية وحملات السوشيال ميديا والإنتاج المطبعي وتصميم العبوات والفيديو. أحوّل الأفكار إلى تجارب بصرية متسقة ومبدعة وذات قيمة حقيقية للعمل.",
+  "siteBio": "مصمم جرافيك سينيور بخبرة تزيد عن 8 سنوات في تقديم أنظمة الهوية البصرية وحملات السوشيال ميديا والإنتاج المطبعي وتصميم العبوات والموشن جرافيك. متمكن من حزمة Adobe Creative Suite وتعديل الصور والريتاتش ومونتاج الفيديوهات القصيرة، مع سجل ثابت في الحفاظ على اتساق الهوية البصرية عبر القنوات الرقمية والمطبوعة. عملت مع عملاء وعلامات تجارية في مجالات العقارات والتجميل والرعاية الصحية والتعليم وإنتاج الأفلام والتلفزيون.",
   "skillsTitle": "المهارات والخبرات",
   "toolsTitle": "البرامج",
   "designSkillsTitle": "مهارات التصميم",
@@ -149,6 +149,10 @@ var C = (function () {
    {
     "name": "Creative Direction",
     "percent": 85
+   },
+   {
+    "name": "Photography & Videography",
+    "percent": 70
    }
   ],
   "ar": [
@@ -179,6 +183,10 @@ var C = (function () {
    {
     "name": "الإخراج الإبداعي",
     "percent": 85
+   },
+   {
+    "name": "التصوير الفوتوغرافي وتصوير الفيديو",
+    "percent": 70
    }
   ]
  },
